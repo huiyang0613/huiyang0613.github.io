@@ -19,7 +19,7 @@ Each publication has a separate JSON file in `_publications/`. The catalog conta
 Required fields are `title`, `venue`, `selected`, `authors`, `media`, and `links`. Optional fields are `summary` and `highlight`.
 
 - Filenames use `YYYY_MM_...json`. They determine the descending display order and year heading; there is no separate publication `date` field.
-- `selected` must be the JSON boolean `true` or `false`. The selected papers are GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), the IJCV survey, SinRef-6D (T-RO), and Diff9D (TPAMI). **Show all** displays every record.
+- `selected` must be the JSON boolean `true` or `false`. The selected papers are GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), and Diff9D (TPAMI). The IJCV survey and SinRef-6D (T-RO) are only shown under **Show all**, which displays every record.
 - Prefix a filename with `_` to hide a record in both views while retaining its source.
 - The profile owner's name is bolded in author lists automatically. An author name ending in `*` adds the Equal contribution note.
 - Each author may have a boolean `corresponding` field. A true value adds a superscript `†` and a Corresponding author legend. These flags are explicit metadata, not inferred by the renderer from author order. Per the owner's instructions, Hui Yang is marked on the 7 papers where Hui Yang is not first author; first-author papers have no corresponding-author marker.
@@ -35,7 +35,7 @@ Metadata and links were checked on 2026-11-30 against publisher pages, author re
 | Record | Metadata source | Preview source |
 | --- | --- | --- |
 | GenHOI (ECCV 2026) | Existing publication record | Provided standalone `ECCV2026/Fig2.pdf`: GenHOI framework |
-| HOMAE (TMM 2026) | Existing publication record | [arXiv v2, Figure 2: HOMAE framework](https://arxiv.org/html/2506.10816v2#S3.F2) |
+| HOMAE (TMM 2026) | Existing publication record | [arXiv v2, Figure 2: HOMAE framework](https://arxiv.org/html/2506.10816v2#S3.F2), stored as `files/HOMAE/main-figure.png` (1885×780 landscape image) |
 | Pose survey (IJCV 2026) | [Publisher](https://link.springer.com/article/10.1007/s11263-025-02646-6), [arXiv](https://arxiv.org/abs/2405.07801) | [Author repository: taxonomy.png](https://github.com/CNJianLiu/Awesome-Object-Pose-Estimation/blob/main/resources/taxonomy.png) |
 | MH6D (TNNLS 2024, early access) | [Paper](https://ieeexplore.ieee.org/document/10433529), [author citation](https://github.com/CNJianLiu/MH6D#citation) | [Author repository: Fig0.jpg](https://github.com/CNJianLiu/MH6D/blob/main/image/Fig0.jpg), verified against local PDF p. 4, Figure 2: MH6D workflow |
 | Diff9D (TPAMI 2025) | [Paper](https://ieeexplore.ieee.org/document/10930708), [arXiv](https://arxiv.org/abs/2502.02525) | [arXiv, Figure 3: Diff9D workflow](https://arxiv.org/html/2502.02525v1#S3.F3) |

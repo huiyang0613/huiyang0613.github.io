@@ -11,7 +11,7 @@ A single-page static academic homepage for Hui Yang (杨慧), prepared for [huiy
 - `assets/images/profile.jpg`: the supplied portrait.
 - `files/`: publication images and institution logos.
 
-The catalog contains 12 publication records, and **Show selected** is the default view. The 7 selected papers are GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), the IJCV survey, SinRef-6D (T-RO), and Diff9D (TPAMI). Change each paper's `selected` field to update the selection, then rebuild. **Show all** displays all 12 records. The generated HTML also starts in the selected view, before JavaScript runs. Files whose names start with `_` remain in the repository but are hidden in both views.
+The catalog contains 12 publication records, and **Show selected** is the default view. The 5 selected papers are GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), and Diff9D (TPAMI). The IJCV survey and SinRef-6D (T-RO) remain available under **Show all**. Change each paper's `selected` field to update the selection, then rebuild. **Show all** displays all 12 records. The generated HTML also starts in the selected view, before JavaScript runs. Files whose names start with `_` remain in the repository but are hidden in both views.
 
 Author records support `"corresponding": true`, displayed as `†` with a corresponding-author legend. Per the owner's instructions, Hui Yang is marked as corresponding author on the 7 papers where Hui Yang is not first author; first-author papers retain the ordinary bold name.
 

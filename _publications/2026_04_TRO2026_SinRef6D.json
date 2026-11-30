@@ -1,7 +1,7 @@
 {
   "title": "Scalable Unseen Objects 6-DoF Absolute Pose Estimation with Robotic Integration",
   "venue": "IEEE Transactions on Robotics (T-RO), 2026",
-  "selected": true,
+  "selected": false,
   "authors": [
     {
       "name": "Jian Liu"
