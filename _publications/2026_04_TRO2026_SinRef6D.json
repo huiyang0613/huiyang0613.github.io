@@ -1,0 +1,55 @@
+{
+  "title": "Scalable Unseen Objects 6-DoF Absolute Pose Estimation with Robotic Integration",
+  "venue": "IEEE Transactions on Robotics (T-RO), 2026",
+  "selected": true,
+  "authors": [
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Kai Zeng"
+    },
+    {
+      "name": "Jin Zheng"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Hossein Rahmani"
+    },
+    {
+      "name": "Ajmal Mian"
+    },
+    {
+      "name": "Lin Wang"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/SinRef6D/main-figure.png"
+  },
+  "links": [
+    {
+      "label": "Project Page",
+      "url": "https://paperreview99.github.io/SinRef-6DoF-Robotic/"
+    },
+    {
+      "label": "Paper",
+      "url": "https://ieeexplore.ieee.org/document/11488938"
+    },
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2503.05578v4"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/CNJianLiu/SinRef-6D"
+    }
+  ],
+  "summary": "SinRef-6D estimates absolute 6-DoF poses of unseen objects from a single RGB-D reference view, removing the need for CAD models, dense reference views, or object-specific retraining and integrating the method into robotic manipulation."
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350" role="img" aria-labelledby="title desc">
+  <title id="title">Visual–Tactile Fusion</title>
+  <desc id="desc">Publication cover: EAAI · 2025. Material Recognition.</desc>
+  <rect x="1" y="1" width="558" height="348" rx="12" fill="#f6f9fc" stroke="#dce5ee"/>
+  <path d="M38 76h42" stroke="#377fba" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#223a53">
+  <text x="38" y="51" font-size="15" fill="#377fba" letter-spacing="1">EAAI · 2025</text>
+  <text x="38" y="111" font-size="28" font-weight="700">Visual–Tactile Fusion</text>
+  <text x="38" y="151" font-size="25" font-weight="600">Material Recognition</text>
+  <text x="38" y="256" font-size="16" fill="#687b8f">Channel switching</text>
+  <text x="38" y="278" font-size="16" fill="#687b8f">Dual cross-attention</text>
+  </g>
+</svg>

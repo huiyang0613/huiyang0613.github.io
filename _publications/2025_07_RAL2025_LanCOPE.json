@@ -1,0 +1,44 @@
+{
+  "title": "LanCOPE: Language-Guided Category-Level Object Pose Estimation From a Single RGB Image",
+  "venue": "IEEE Robotics and Automation Letters (RA-L), 2025",
+  "selected": true,
+  "authors": [
+    {
+      "name": "Hui Yang"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Jin Zheng"
+    },
+    {
+      "name": "Zhenqi Dai"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/LanCOPE/teaser.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://ieeexplore.ieee.org/document/11027672"
+    },
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1109/LRA.2025.3577460"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/huiyang0613/LanCOPE"
+    }
+  ],
+  "summary": "LanCOPE integrates RGB appearance, recovered depth, and language descriptions through cross-modal differential perception and transformer-based denoising for monocular category-level object pose estimation."
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Visual-tactile Fusion Learning for Material Recognition Based on Channel Switching and Dual Cross-Attention",
+  "venue": "Engineering Applications of Artificial Intelligence (EAAI), Vol. 160, 111986, 2025",
+  "selected": false,
+  "authors": [
+    {
+      "name": "Song Li"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Qiaokang Liang"
+    },
+    {
+      "name": "Jian Sun"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Yudong Yang"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/VisualTactile/cover.svg"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0952197625019943"
+    },
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1016/j.engappai.2025.111986"
+    }
+  ],
+  "summary": "This visual-tactile fusion framework combines channel switching with dual cross-attention to integrate complementary sensory features for robust material recognition."
+}

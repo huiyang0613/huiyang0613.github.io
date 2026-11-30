@@ -38,9 +38,19 @@
       "detail": "Computer Vision and Robotic Perception (CVRP) Lab",
       "advisors": "Gim Hee Lee",
       "logo": "files/Logos/NUS_logo.png"
+    },
+    {
+      "institution": "Hunan University",
+      "url": "https://www.hnu.edu.cn/",
+      "role": "Ph.D. Student",
+      "dates": "Sep 2022 – Present",
+      "location": "Changsha, China",
+      "detail": "",
+      "advisors": "Wei Sun",
+      "logo": "files/Logos/HNU_logo.svg"
     }
   ],
-  "service": "Reviewer for AAAI 2027.",
+  "service": "Reviewer for AAAI, ECCV, ICRA, ICLR, IEEE Robotics and Automation Letters, Pattern Recognition, and IEEE Transactions on Multimedia, among others.",
   "interests": "",
   "other": "",
   "portrait": "assets/images/profile.jpg"

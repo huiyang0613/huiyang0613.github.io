@@ -1,0 +1,51 @@
+{
+  "title": "Diff9D: Diffusion-Based Domain-Generalized Category-Level 9-DoF Object Pose Estimation",
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2025",
+  "selected": true,
+  "authors": [
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Pengchao Deng"
+    },
+    {
+      "name": "Chongpei Liu"
+    },
+    {
+      "name": "Nicu Sebe"
+    },
+    {
+      "name": "Hossein Rahmani"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/Diff9D/main-figure.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://ieeexplore.ieee.org/document/10930708"
+    },
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2502.02525"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/CNJianLiu/Diff9D"
+    }
+  ],
+  "summary": "Diff9D formulates category-level 9-DoF object pose estimation as a diffusion process, training exclusively on synthetic data to generalize to real-world scenes without 3D shape priors."
+}

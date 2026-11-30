@@ -1,0 +1,40 @@
+{
+  "title": "RGB-Based Category-Level Object Pose Estimation via Depth Recovery and Adaptive Refinement",
+  "venue": "IEEE Robotics and Automation Letters (RA-L), 2025",
+  "selected": true,
+  "authors": [
+    {
+      "name": "Hui Yang"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Jin Zheng"
+    },
+    {
+      "name": "Zhiwen Zeng"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/DepthRecovery/teaser.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://doi.org/10.1109/LRA.2025.3559841"
+    },
+    {
+      "label": "Demo",
+      "url": "https://www.youtube.com/watch?v=pvdRCq4-tlo"
+    }
+  ],
+  "summary": "This monocular pose estimation framework recovers coarse depth with DINOv2, adaptively refines object geometry, and uses 2D-3D consistency supervision for category-level object pose estimation and robotic grasping."
+}

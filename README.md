@@ -11,7 +11,13 @@ A single-page static academic homepage for Hui Yang (杨慧), prepared for [huiy
 - `assets/images/profile.jpg`: the supplied portrait.
 - `files/`: publication images and institution logos.
 
-GenHOI and HOMAE are both marked `"selected": true`. **Show selected** is the default view. Set `"selected": false` to show a paper only under **Show all**. Files whose names start with `_` remain in the repository but are hidden in both views.
+The catalog contains 12 publication records, and **Show selected** is the default view. The 7 selected papers are GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), the IJCV survey, SinRef-6D (T-RO), and Diff9D (TPAMI). Change each paper's `selected` field to update the selection, then rebuild. **Show all** displays all 12 records. The generated HTML also starts in the selected view, before JavaScript runs. Files whose names start with `_` remain in the repository but are hidden in both views.
+
+Author records support `"corresponding": true`, displayed as `†` with a corresponding-author legend. Per the owner's instructions, Hui Yang is marked as corresponding author on the 7 papers where Hui Yang is not first author; first-author papers retain the ordinary bold name.
+
+SinRef-6D is listed using its T-RO article; the earlier preprint is omitted. See [DEVELOPMENT.md](DEVELOPMENT.md#publication-catalog-sources) for metadata and preview-image sources.
+
+Publication previews use landscape main/framework figures in a 16:9 area, with the full image preserved. The survey uses its taxonomy overview, and the visual-tactile material recognition paper retains a text cover until its figure is available.
 
 Publications are sorted by filename in descending order. Use a zero-padded `YYYY_MM_` prefix; a separate `date` field is not needed. The site displays publication information directly on the homepage and does not generate individual publication pages.
 

@@ -1,0 +1,45 @@
+{
+  "title": "MH6D: Multi-Hypothesis Consistency Learning for Category-Level 6-D Object Pose Estimation",
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems (TNNLS), 2024 (early access)",
+  "selected": false,
+  "authors": [
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Chongpei Liu"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Xing Zhang"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/MH6D/teaser.jpg"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://ieeexplore.ieee.org/document/10433529"
+    },
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1109/TNNLS.2024.3360712"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/CNJianLiu/MH6D"
+    }
+  ],
+  "summary": "MH6D uses multi-hypothesis consistency learning for category-level 6D object pose estimation, learning consistent pose predictions for unseen instances within known object categories."
+}

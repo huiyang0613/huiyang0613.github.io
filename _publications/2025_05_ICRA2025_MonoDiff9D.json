@@ -1,0 +1,44 @@
+{
+  "title": "MonoDiff9D: Monocular Category-Level 9D Object Pose Estimation via Diffusion Model",
+  "venue": "IEEE International Conference on Robotics and Automation (ICRA), 2025",
+  "selected": false,
+  "authors": [
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Jin Zheng"
+    },
+    {
+      "name": "Zichen Geng"
+    },
+    {
+      "name": "Hossein Rahmani"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/MonoDiff9D/teaser.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://arxiv.org/abs/2504.10433"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/CNJianLiu/MonoDiff9D"
+    }
+  ],
+  "summary": "MonoDiff9D combines zero-shot depth recovery with a transformer-based diffusion denoiser to estimate category-level 9D object poses from a single RGB image without CAD models or shape priors."
+}

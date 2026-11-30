@@ -152,6 +152,9 @@ def publications():
                 raise ValueError(f"{path.name}: missing {field}")
         if not isinstance(paper["selected"], bool):
             raise ValueError(f"{path.name}: selected must be true or false")
+        for author in paper["authors"]:
+            if "corresponding" in author and not isinstance(author["corresponding"], bool):
+                raise ValueError(f"{path.name}: author corresponding must be true or false")
         match = re.match(r"^(\d{4})_(0[1-9]|1[0-2])_", path.name)
         if not match:
             raise ValueError(f"{path.name}: use a YYYY_MM_ prefix for publication filenames")
@@ -169,6 +172,8 @@ def render_paper(paper, person_name):
             label = f"<strong>{label}</strong>"
         if author.get("url"):
             label = link(author["url"], label)
+        if author.get("corresponding"):
+            label += '<sup class="author-corresponding" aria-label="Corresponding author">†</sup>'
         authors.append(label)
     media = paper["media"]
     if media["type"] == "video":
@@ -190,7 +195,8 @@ def render_paper(paper, person_name):
     links_html = f'<div class="publication-links">{links_html}</div>' if links_html else ""
     highlight = f' <span class="publication-highlight">· {esc(paper["highlight"])}</span>' if paper.get("highlight") else ""
     summary = f'<p class="publication-summary">{esc(paper["summary"])}</p>' if paper.get("summary") else ""
-    return (f'<article class="publication" data-selected="{str(paper["selected"]).lower()}">'
+    hidden = "" if paper["selected"] else " hidden"
+    return (f'<article class="publication" data-selected="{str(paper["selected"]).lower()}"{hidden}>'
             f'<div class="publication-media">{visual}</div><div class="publication-info">'
             f'<h4 class="publication-title">{esc(paper["title"])}</h4>'
             f'<p class="publication-authors">{", ".join(authors)}</p>'
@@ -203,10 +209,12 @@ def build():
     papers = publications()
     grouped = defaultdict(list)
     for paper in papers:
-        grouped[paper["_year"]].append(render_paper(paper, profile["name"]))
+        grouped[paper["_year"]].append(paper)
     publication_html = "\n".join(
-        f'<div class="publication-year" data-year="{year}"><h3 class="year-label">{year}</h3>'
-        f'<div class="publication-items">{"".join(items)}</div></div>'
+        f'<div class="publication-year" data-year="{year}"'
+        f'{"" if any(paper["selected"] for paper in items) else " hidden"}>'
+        f'<h3 class="year-label">{year}</h3>'
+        f'<div class="publication-items">{"".join(render_paper(paper, profile["name"]) for paper in items)}</div></div>'
         for year, items in grouped.items()
     )
     socials = []
@@ -217,6 +225,7 @@ def build():
         socials.append(f'<li>{link(item["url"], label)}{divider}</li>')
     experience = []
     for item in profile["experience"]:
+        detail = f'<p class="experience-detail">{esc(item["detail"])}</p>' if item.get("detail") else ""
         experience.append(
             '<article class="experience-item">'
             f'<div class="institution-logo"><img src="{asset(item["logo"])}" alt="" loading="lazy" decoding="async"></div>'
@@ -224,7 +233,7 @@ def build():
             f'<h3>{link(item["url"], esc(item["institution"]))}</h3>'
             f'<span class="experience-dates">{esc(item["dates"])}</span></div>'
             f'<p class="experience-role">{esc(item["role"])}<span class="experience-location">{esc(item["location"])}</span></p>'
-            f'<p class="experience-detail">{esc(item["detail"])}</p>'
+            f'{detail}'
             f'<p class="experience-advisors">Advisor{ "s" if " and " in item["advisors"] else ""}: {esc(item["advisors"])}</p>'
             '</div></article>'
         )
@@ -241,6 +250,11 @@ def build():
         author["name"].strip().endswith("*")
         for paper in papers for author in paper["authors"]
     )
+    publication_notes = []
+    if equal_contribution:
+        publication_notes.append("* Equal contribution")
+    if any(author.get("corresponding") for paper in papers for author in paper["authors"]):
+        publication_notes.append("† Corresponding author")
     content = Template((ROOT / "templates/index.html").read_text(encoding="utf-8")).substitute(
         **{key: esc(profile[key]) for key in ("name", "chinese_name", "role", "institution", "email", "display_email", "description", "service", "interests", "other")},
         portrait=asset(profile["portrait"]),
@@ -248,7 +262,7 @@ def build():
         biography="\n".join(f"<p>{paragraph}</p>" for paragraph in profile["biography"]),
         socials="".join(socials), publications=publication_html,
         experience="\n".join(experience),
-        publication_note='<p class="publication-note">* Equal contribution</p>' if equal_contribution else "",
+        publication_note=f'<p class="publication-note">{" · ".join(publication_notes)}</p>' if publication_notes else "",
         misc="\n".join(misc)
     )
     (ROOT / "index.html").write_text(format_html(content), encoding="utf-8")

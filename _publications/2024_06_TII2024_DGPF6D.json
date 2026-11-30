@@ -1,0 +1,41 @@
+{
+  "title": "Domain-Generalized Robotic Picking via Contrastive Learning-Based 6-D Pose Estimation",
+  "venue": "IEEE Transactions on Industrial Informatics (TII), 2024",
+  "selected": false,
+  "authors": [
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Chongpei Liu"
+    },
+    {
+      "name": "Xing Zhang"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/DGPF6D/teaser.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://ieeexplore.ieee.org/document/10475688"
+    },
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1109/TII.2024.3366248"
+    }
+  ],
+  "summary": "DGPF6D combines synthetic-data augmentation, contrastive learning, and shape-prior-free 6D pose estimation to support robotic picking in cluttered real-world scenes."
+}

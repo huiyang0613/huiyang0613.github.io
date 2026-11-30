@@ -1,0 +1,40 @@
+{
+  "title": "Depth-Based Lightweight Feature Fusion Network for Category-Level 6D Pose Estimation",
+  "venue": "China Automation Congress (CAC), 2023, pp. 393–398",
+  "selected": false,
+  "authors": [
+    {
+      "name": "Hui Yang"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Chongpei Liu"
+    },
+    {
+      "name": "Xing Zhang"
+    },
+    {
+      "name": "Song Li"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/DepthFusion/teaser.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://ieeexplore.ieee.org/document/10451707"
+    },
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1109/CAC59555.2023.10451707"
+    }
+  ],
+  "summary": "A lightweight depth-based feature fusion network for category-level 6D object pose estimation."
+}

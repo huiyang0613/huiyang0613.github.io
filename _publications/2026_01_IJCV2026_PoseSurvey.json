@@ -1,0 +1,57 @@
+{
+  "title": "Deep Learning-Based Object Pose Estimation: A Comprehensive Survey",
+  "venue": "International Journal of Computer Vision (IJCV), 2026",
+  "selected": true,
+  "authors": [
+    {
+      "name": "Jian Liu"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Hui Yang",
+      "corresponding": true
+    },
+    {
+      "name": "Zhiwen Zeng"
+    },
+    {
+      "name": "Chongpei Liu"
+    },
+    {
+      "name": "Jin Zheng"
+    },
+    {
+      "name": "Xingyu Liu"
+    },
+    {
+      "name": "Hossein Rahmani"
+    },
+    {
+      "name": "Nicu Sebe"
+    },
+    {
+      "name": "Ajmal Mian"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/PoseSurvey/teaser.png"
+  },
+  "links": [
+    {
+      "label": "Paper",
+      "url": "https://link.springer.com/article/10.1007/s11263-025-02646-6"
+    },
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2405.07801"
+    },
+    {
+      "label": "Project Page",
+      "url": "https://github.com/CNJianLiu/Awesome-Object-Pose-Estimation"
+    }
+  ],
+  "summary": "A comprehensive review of deep learning for instance-level, category-level, and unseen object pose estimation, covering input modalities, training paradigms, benchmarks, applications, and open research challenges."
+}
