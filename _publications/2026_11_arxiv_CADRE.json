@@ -1,0 +1,27 @@
+{
+  "title": "Diagnosis-Guided Recovery from Curriculum Stalls in Agentic Robot Reinforcement Learning",
+  "venue": "arXiv preprint",
+  "selected": true,
+  "authors": [
+    {
+      "name": "Hui Yang",
+      "url": "https://huiyang0613.github.io/"
+    },
+    {
+      "name": "Wei Sun"
+    },
+    {
+      "name": "Licheng Zhong"
+    },
+    {
+      "name": "Gim Hee Lee",
+      "url": "https://www.comp.nus.edu.sg/~leegh/"
+    }
+  ],
+  "media": {
+    "type": "image",
+    "src": "files/CADRE/CADRE_thumbnail.jpg"
+  },
+  "links": [],
+  "summary": "CADRE is an agentic framework for diagnosing and recovering from curriculum stalls in robot reinforcement learning. It uses fixed physical milestones to identify blocked transitions and guide targeted reward repair, verifying recovery without changing the behavioral goals. By reusing acquired skills, CADRE improves manipulation task completion while reducing training interactions."
+}

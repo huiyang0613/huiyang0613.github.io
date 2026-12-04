@@ -7,19 +7,19 @@ The homepage is a static page generated from JSON content and an HTML template. 
 `_data/profile.json` contains the name, email, biography, social profiles, experience, and miscellaneous information.
 
 - Biography paragraphs support inline HTML for links and emphasis.
-- Social links use the icon names defined in `assets/icons.svg`. Only the supplied Google Scholar, Email, and GitHub links are included.
+- Social links use the icon names defined in `assets/icons.svg`. Only the supplied Google Scholar, Email, and GitHub links are included. Google Scholar uses `hl=en` to open the English interface while retaining the same profile ID.
 - Experience entries contain the institution, dates, location, optional detail, advisor, and local logo path. They include the NUS visit and Hunan University Ph.D. studies (Sep 2022–Present), advised by Wei Sun. The red Hunan University emblem in `files/Logos/HNU_logo.svg` is converted from the first artboard of the official `校徽.ai` vector file in the [university's logo download package](https://100.hnu.edu.cn/xiaohuixiaoming.zip), linked from its [identity download page](https://100.hnu.edu.cn/bsxz1/bsxz.htm). It contains native vector paths, uses the official standard red `#9d1d22`, and has a transparent background with a tightly fitted square viewBox.
 - The current Misc. section contains academic service. Optional `interests` and `other` values can be filled in later to add a Beyond research column; empty values do not display placeholders.
 - The portrait was copied from the supplied `profile.jpg` without changing the image. Keep its width and height attributes in `templates/index.html` consistent when replacing it with a differently sized photo.
 
 ## Publications
 
-Each publication has a separate JSON file in `_publications/`. The catalog contains 12 records, including the existing GenHOI and HOMAE entries. The earlier SinRef-6D preprint is omitted in favor of its T-RO article. **Show selected** is the default view, both in the generated HTML and after JavaScript initialization. Unselected papers and empty year groups start hidden to prevent an initial flash of the full list.
+Each publication has a separate JSON file in `_publications/`. The catalog contains 13 records, including the existing GenHOI and HOMAE entries. The earlier SinRef-6D preprint is omitted in favor of its T-RO article. **Show selected** is the default view, both in the generated HTML and after JavaScript initialization. Unselected papers and empty year groups start hidden to prevent an initial flash of the full list.
 
 Required fields are `title`, `venue`, `selected`, `authors`, `media`, and `links`. Optional fields are `summary` and `highlight`.
 
 - Filenames use `YYYY_MM_...json`. They determine the descending display order and year heading; there is no separate publication `date` field.
-- `selected` must be the JSON boolean `true` or `false`. The selected papers are GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), and Diff9D (TPAMI). The IJCV survey and SinRef-6D (T-RO) are only shown under **Show all**, which displays every record.
+- `selected` must be the JSON boolean `true` or `false`. The selected papers are CADRE, GenHOI, HOMAE, LanCOPE, DA-Pose (depth recovery and adaptive refinement), and Diff9D (TPAMI). The IJCV survey and SinRef-6D (T-RO) are only shown under **Show all**, which displays every record.
 - Prefix a filename with `_` to hide a record in both views while retaining its source.
 - The profile owner's name is bolded in author lists automatically. An author name ending in `*` adds the Equal contribution note.
 - Each author may have a boolean `corresponding` field. A true value adds a superscript `†` and a Corresponding author legend. These flags are explicit metadata, not inferred by the renderer from author order. Per the owner's instructions, Hui Yang is marked on the 7 papers where Hui Yang is not first author; first-author papers have no corresponding-author marker.
@@ -34,6 +34,7 @@ Metadata and links were checked on 2026-11-30 against publisher pages, author re
 
 | Record | Metadata source | Preview source |
 | --- | --- | --- |
+| CADRE (arXiv preprint) | Owner-provided `2026_11_arxiv_CADRE.json`, imported unchanged on 2026-12-04; no external paper links supplied | Method overview from `figures/CADRE_Method_Overview_RL_Recovery.pdf` in the owner's local paper-source archive, rendered as `files/CADRE/CADRE_thumbnail.jpg` |
 | GenHOI (ECCV 2026) | Existing publication record | Provided standalone `ECCV2026/Fig2.pdf`: GenHOI framework |
 | HOMAE (TMM 2026) | Existing publication record | [arXiv v2, Figure 2: HOMAE framework](https://arxiv.org/html/2506.10816v2#S3.F2), stored as `files/HOMAE/main-figure.png` (1885×780 landscape image) |
 | Pose survey (IJCV 2026) | [Publisher](https://link.springer.com/article/10.1007/s11263-025-02646-6), [arXiv](https://arxiv.org/abs/2405.07801) | [Author repository: taxonomy.png](https://github.com/CNJianLiu/Awesome-Object-Pose-Estimation/blob/main/resources/taxonomy.png) |
