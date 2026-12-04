@@ -1,0 +1,20 @@
+{
+  "source": "files/CADRE/CADRE_franka_v2.png",
+  "source_sha256": "2abbf550269e4ea61e3df015edbf18ce7ea5a17e312ebb634f4828144ae258bb",
+  "left_layer_sha256": "0005f762b4771ec318d4dbd826af0b1710846f043dfb5a62f417bbcaf7554006",
+  "right_layer_sha256": "1c4ee883d8d565598c24bfc78dce97bc18f8d7dd4c1889d5efe84ecd1077f4ea",
+  "output_sha256": "b0cbc0e467ad98e8128aaca43be1d9780a422ff444e24f1f2b129e9889bcaadf",
+  "protected_region_changed_pixels": {
+    "headings": 0,
+    "central_diagram": 0,
+    "milestones_and_caption": 0,
+    "left_tray": 0,
+    "right_tray": 0
+  },
+  "changed_pixels_outside_robot_region": 0,
+  "changed_pixels": 202805,
+  "right_layer_offset_pixels": [
+    918,
+    0
+  ]
+}

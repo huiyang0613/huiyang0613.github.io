@@ -34,7 +34,7 @@ Metadata and links were checked on 2026-11-30 against publisher pages, author re
 
 | Record | Metadata source | Preview source |
 | --- | --- | --- |
-| CADRE (arXiv preprint) | Owner-provided `2026_11_arxiv_CADRE.json`, imported on 2026-12-04; [project page](https://huiyang0613.github.io/CADRE-page/), [arXiv](https://arxiv.org/abs/2612.05022), and [code](https://github.com/huiyang0613/CADRE) verified on 2026-12-05 | `files/CADRE/CADRE_isaac_preview.png`: actual Isaac Sim 5.1 RTX path-traced renders of the project's Stack Two Cubes task, using the official Isaac Lab Franka Panda, SeattleLabTable, and red/blue block USD assets. Robot joints and object poses are restored from the owner's recorded simulator states. Original RGB renders, selected states, hashes and capture metadata are in `files/CADRE/isaac/`; see the rendering instructions below. Previous AI illustrations and the paper method overview are retained but not displayed. |
+| CADRE (arXiv preprint) | Owner-provided `2026_11_arxiv_CADRE.json`, imported on 2026-12-04; [project page](https://huiyang0613.github.io/CADRE-page/), [arXiv](https://arxiv.org/abs/2612.05022), and [code](https://github.com/huiyang0613/CADRE) verified on 2026-12-05 | `files/CADRE/CADRE_franka_isaac_v4.png`: the owner's original Stalled/Recovered composition with only the robot layers replaced by actual Isaac Sim 5.1 RTX renders of the official Franka Panda USD. All original labels, icons, arrows, trays, red cubes and milestone graphics are preserved. RGBA layers, pose, hashes, edit masks and pixel verification are in `files/CADRE/isaac-replacement/`. |
 | GenHOI (ECCV 2026) | Existing publication record | Provided standalone `ECCV2026/Fig2.pdf`: GenHOI framework |
 | HOMAE (TMM 2026) | Existing publication record | [arXiv v2, Figure 2: HOMAE framework](https://arxiv.org/html/2506.10816v2#S3.F2), stored as `files/HOMAE/main-figure.png` (1885×780 landscape image) |
 | Pose survey (IJCV 2026) | [Publisher](https://link.springer.com/article/10.1007/s11263-025-02646-6), [arXiv](https://arxiv.org/abs/2405.07801) | [Author repository: taxonomy.png](https://github.com/CNJianLiu/Awesome-Object-Pose-Estimation/blob/main/resources/taxonomy.png) |
@@ -54,25 +54,26 @@ MH6D retains the supplied 2024 early-access year; its author repository also lab
 
 ### CADRE preview rendering
 
-The current preview was rendered on 2026-12-05 in Isaac Sim 5.1.0 on an RTX 4090. It uses the same Franka Panda USD referenced by the official `Isaac-Stack-Cube-Franka-v0` task. The table is at `(0.5, 0, 0)`, rotated 90 degrees around Z, matching the task configuration. Materials and robot geometry come from the USD assets, not an image generator. Studio lighting and a wider camera are used for the preview.
+The current preview preserves the original `CADRE_franka_v2.png` composition. Only the two robots and their base contact regions are replaced. Franka geometry and materials come from the [official Isaac Lab Panda USD](https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/FrankaEmika/panda_instanceable.usd), rendered in Isaac Sim 5.1 RTX PathTracing on an RTX 4090. The original background artwork is retained; the final composite is not a policy-rollout screenshot.
 
-The pose source is the owner's `stack_isaaclab_reference.npz` deployment reference, frames 611 and 630 (episode 1, steps 10 and 29). The selected state arrays are included in `files/CADRE/isaac/states.npz`. They show grasp/lift and placement/release within one recovered-policy rollout, rather than a failed-checkpoint versus repaired-checkpoint comparison; the image labels describe these physical events. Restored gripper positions differ from the recorded values by 0.167 mm and 0.041 mm. `render.json` records the source hash, exact joint and object states, camera, original asset paths, and output hashes.
+`files/CADRE/isaac-replacement/pose.json` contains a static diagram pose solved within Panda joint limits to align the base and gripper with the original image. Robot links are posed using the Panda URDF forward kinematics; only the finger opening changes between the two layers. Geometry is rendered at 3344×1882, foreground alpha comes from Isaac's distance-to-camera buffer, and the RGBA layers are downsampled to the original 1672×941 canvas. The render metadata records the exact camera, joints and asset hash.
 
-Use Isaac Sim's `python.sh` to run `scripts/render_cadre_isaac.py`; it requires local copies of the [official Panda assets](https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/FrankaEmika/panda_instanceable.usd) and their relative dependencies, plus SeattleLabTable and block assets under the Isaac `Props` directory. The owner's installed materials/props archive supplies the latter. The robot, table and block models are not vendored in this homepage repository.
+The compositing script removes the old arm silhouettes and reconstructs the small background areas previously hidden by the old bases. Its edits are restricted to robot/contact masks. The source pixels of all headings, central diagrams, tray regions, red cubes, status icons, milestones and caption are explicitly protected. `composite.json` and the accompanying masks verify zero changed pixels in those protected areas or outside the allowed robot regions. NumPy, Pillow and OpenCV are needed for compositing; the owner's `demoskill` environment supplies them. Robot model assets remain external to this repository.
 
 ```bash
-/path/to/isaac-sim/python.sh scripts/render_cadre_isaac.py \
+/path/to/isaac-sim/python.sh scripts/render_cadre_replacement.py \
   --robot-usd /path/to/FrankaEmika/panda_instanceable.usd \
-  --props-root /path/to/Isaac/Props \
-  --reference files/CADRE/isaac/states.npz \
+  --pose files/CADRE/isaac-replacement/pose.json \
   --output /path/to/render-output
-python3 scripts/compose_cadre_preview.py \
-  --lift /path/to/render-output/frame_0611.png \
-  --placed /path/to/render-output/frame_0630.png \
-  --output files/CADRE/CADRE_isaac_preview.png
+python3 scripts/replace_cadre_robot_layers.py \
+  --source files/CADRE/CADRE_franka_v2.png \
+  --left /path/to/render-output/left.png \
+  --right /path/to/render-output/right.png \
+  --output files/CADRE/CADRE_franka_isaac_v4.png \
+  --evidence files/CADRE/isaac-replacement
 ```
 
-The composition script only scales and arranges the two complete RGB renders and adds text, an arrow and milestone markers. It does not repaint robot or object pixels. Keep the Replicator timeline resume and gripper-position check in the renderer: changing an articulation while the timeline is paused can otherwise leave stale visual link transforms.
+The earlier separate Stack Two Cubes preview, its original state captures and renderer remain archived under `files/CADRE/isaac/` and `CADRE_isaac_preview.png`; they are not displayed by the publication record.
 
 ## Build checks
 
