@@ -1,0 +1,198 @@
+{
+  "renderer": "Isaac Sim 5.1.0 RTX PathTracing",
+  "reference": "/home/hui/\u4e0b\u8f7d/stack_isaaclab_package/stack_isaaclab_reference.npz",
+  "reference_sha256": "51868f550e2c7ff916b484dd5482a295b85c3d80da95d75eea59838445732ded",
+  "robot_usd": "/tmp/cadre-isaac-assets/FrankaEmika/panda_instanceable.usd",
+  "table_usd": "/tmp/cadre-isaac-assets/Assets/Isaac/5.1/Isaac/Props/Mounts/SeattleLabTable/table_instanceable.usd",
+  "camera": {
+    "position": [
+      1.45,
+      -1.75,
+      1.13
+    ],
+    "look_at": [
+      0.26,
+      0.0,
+      0.31
+    ],
+    "focal_length": 47.0
+  },
+  "resolution": [
+    1400,
+    1400
+  ],
+  "frames": [
+    {
+      "index": 611,
+      "episode": 1,
+      "step": 10,
+      "image": "grasp-lift.png",
+      "arm_q": [
+        -0.8954022526741028,
+        0.29628509283065796,
+        0.8398970365524292,
+        -2.5497565269470215,
+        0.549261748790741,
+        2.878711700439453,
+        1.0568697452545166
+      ],
+      "finger_q": [
+        0.02227742224931717,
+        0.023033397272229195
+      ],
+      "cube_1_position": [
+        0.443206787109375,
+        -0.07804393768310547,
+        0.02029559761285782
+      ],
+      "cube_2_position": [
+        0.4655027389526367,
+        0.013067245483398438,
+        0.11361928284168243
+      ],
+      "cube_1_rotation": [
+        [
+          0.9537104368209839,
+          -0.3007264733314514,
+          -1.5929685105220415e-05
+        ],
+        [
+          0.3007264733314514,
+          0.9537104368209839,
+          6.22122115601087e-06
+        ],
+        [
+          1.3321420738066081e-05,
+          -1.072372015187284e-05,
+          1.0
+        ]
+      ],
+      "cube_2_rotation": [
+        [
+          0.42834150791168213,
+          0.9029971361160278,
+          0.033461250364780426
+        ],
+        [
+          -0.7848823666572571,
+          0.39015161991119385,
+          -0.4813951253890991
+        ],
+        [
+          -0.447753369808197,
+          0.17993834614753723,
+          0.8758647441864014
+        ]
+      ],
+      "rendered_joint_positions": [
+        -0.8959261775016785,
+        0.2967042624950409,
+        0.8402093052864075,
+        -2.5497090816497803,
+        0.5496363639831543,
+        2.879417896270752,
+        1.0568969249725342,
+        0.022294003516435623,
+        0.02309090457856655
+      ],
+      "rendered_gripper_position": [
+        0.4778204736624005,
+        -0.0027535699884078946,
+        0.10541489227902545
+      ],
+      "gripper_position_error_m": 0.00016722558931411065,
+      "image_sha256": "ac963b5e8cb96b4ba941511137f739840fb80fa9df4df399bb79e77445990e26"
+    },
+    {
+      "index": 630,
+      "episode": 1,
+      "step": 29,
+      "image": "place-release.png",
+      "arm_q": [
+        -0.436519056558609,
+        0.31086015701293945,
+        0.21078847348690033,
+        -2.550691843032837,
+        0.19857953488826752,
+        2.8292765617370605,
+        0.8667203783988953
+      ],
+      "finger_q": [
+        0.03999999910593033,
+        0.0399511456489563
+      ],
+      "cube_1_position": [
+        0.4411783218383789,
+        -0.07860279083251953,
+        0.022069869562983513
+      ],
+      "cube_2_position": [
+        0.4211301803588867,
+        -0.07369327545166016,
+        0.0658465027809143
+      ],
+      "cube_1_rotation": [
+        [
+          0.9506683349609375,
+          -0.30028754472732544,
+          -0.07782728970050812
+        ],
+        [
+          0.2993659973144531,
+          0.9538482427597046,
+          -0.023525815457105637
+        ],
+        [
+          0.08129993081092834,
+          -0.0009335959330201149,
+          0.9966892600059509
+        ]
+      ],
+      "cube_2_rotation": [
+        [
+          0.6506696939468384,
+          0.7532201409339905,
+          -0.09637664258480072
+        ],
+        [
+          -0.7591941952705383,
+          0.6479254961013794,
+          -0.0617801696062088
+        ],
+        [
+          0.01591082103550434,
+          0.11336707323789597,
+          0.9934257864952087
+        ]
+      ],
+      "rendered_joint_positions": [
+        -0.43666335940361023,
+        0.31097498536109924,
+        0.21087689697742462,
+        -2.5506749153137207,
+        0.19871218502521515,
+        2.829362154006958,
+        0.8666881322860718,
+        0.03999999910593033,
+        0.039966437965631485
+      ],
+      "rendered_gripper_position": [
+        0.4343253068749803,
+        -0.08963602047660987,
+        0.05230349024924004
+      ],
+      "gripper_position_error_m": 4.085352753790627e-05,
+      "image_sha256": "67233805786ea63bae06d51b82ce9715070c767c82d573c471b6aad0de3d7969"
+    }
+  ],
+  "render_mode": "PathTracing",
+  "tonemap": "ACES",
+  "samples_per_pixel_per_frame": 32,
+  "total_spp": 256,
+  "robot_source": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/FrankaEmika/panda_instanceable.usd",
+  "props_source": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/",
+  "robot_usd_sha256": "7f5a0c0aa6760cfbd348e08bc464d4b94341f027f51c2d9e42406ceefcc7787f",
+  "states": "states.npz",
+  "states_sha256": "22ad9d2d699c2187aa2a22a97607ade16a831ae544abbf3708d7cc5014eab8ed",
+  "semantics": "Two recorded physical states from the same recovered-policy reference episode; not a failed-checkpoint versus repaired-checkpoint evaluation."
+}

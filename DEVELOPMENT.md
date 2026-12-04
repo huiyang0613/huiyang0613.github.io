@@ -34,7 +34,7 @@ Metadata and links were checked on 2026-11-30 against publisher pages, author re
 
 | Record | Metadata source | Preview source |
 | --- | --- | --- |
-| CADRE (arXiv preprint) | Owner-provided `2026_11_arxiv_CADRE.json`, imported on 2026-12-04; [project page](https://huiyang0613.github.io/CADRE-page/), [arXiv](https://arxiv.org/abs/2612.05022), and [code](https://github.com/huiyang0613/CADRE) verified on 2026-12-05 | AI-generated Franka Panda illustration, `files/CADRE/CADRE_franka_v3.png`. Composition follows the [CADRE thumbnail on Licheng Zhong's homepage](https://zlicheng.com/files/CADRE/CADRE_thumbnail.jpg); robot appearance follows [this Panda product image](https://grasplab2022.github.io/images/panda_1.jpg) and [this full Panda view](https://www.pomorobotics.com/wp-content/uploads/2021/10/Franka-Emika-Panda-square.png), emphasizing the black forearm panel, round joint caps, base and Franka Hand. The exact edit prompt is saved as `CADRE_franka_v3.prompt.txt`. The previous v2 illustration and original paper overview (`CADRE_thumbnail.jpg`) are retained. |
+| CADRE (arXiv preprint) | Owner-provided `2026_11_arxiv_CADRE.json`, imported on 2026-12-04; [project page](https://huiyang0613.github.io/CADRE-page/), [arXiv](https://arxiv.org/abs/2612.05022), and [code](https://github.com/huiyang0613/CADRE) verified on 2026-12-05 | `files/CADRE/CADRE_isaac_preview.png`: actual Isaac Sim 5.1 RTX path-traced renders of the project's Stack Two Cubes task, using the official Isaac Lab Franka Panda, SeattleLabTable, and red/blue block USD assets. Robot joints and object poses are restored from the owner's recorded simulator states. Original RGB renders, selected states, hashes and capture metadata are in `files/CADRE/isaac/`; see the rendering instructions below. Previous AI illustrations and the paper method overview are retained but not displayed. |
 | GenHOI (ECCV 2026) | Existing publication record | Provided standalone `ECCV2026/Fig2.pdf`: GenHOI framework |
 | HOMAE (TMM 2026) | Existing publication record | [arXiv v2, Figure 2: HOMAE framework](https://arxiv.org/html/2506.10816v2#S3.F2), stored as `files/HOMAE/main-figure.png` (1885×780 landscape image) |
 | Pose survey (IJCV 2026) | [Publisher](https://link.springer.com/article/10.1007/s11263-025-02646-6), [arXiv](https://arxiv.org/abs/2405.07801) | [Author repository: taxonomy.png](https://github.com/CNJianLiu/Awesome-Object-Pose-Estimation/blob/main/resources/taxonomy.png) |
@@ -51,6 +51,28 @@ Metadata and links were checked on 2026-11-30 against publisher pages, author re
 Only the visual-tactile material recognition paper still uses a typography-only cover, not a figure from the paper. To replace it, add the actual preview under `files/VisualTactile/`, update `media.src` in its JSON file, and rebuild. The four figures extracted from full local PDFs were rendered directly at 220 dpi with their contents unchanged, excluding surrounding article text and captions. GenHOI's standalone framework PDF was rendered at 180 dpi. Downloaded source images are preserved without distortion or cropping.
 
 MH6D retains the supplied 2024 early-access year; its author repository also labels the later issue as TNNLS 2025. MonoDiff9D uses the verified ICRA 2025 venue rather than only the preprint label. SinRef-6D is listed only as the 2026 T-RO article, using the journal version's title and author order.
+
+### CADRE preview rendering
+
+The current preview was rendered on 2026-12-05 in Isaac Sim 5.1.0 on an RTX 4090. It uses the same Franka Panda USD referenced by the official `Isaac-Stack-Cube-Franka-v0` task. The table is at `(0.5, 0, 0)`, rotated 90 degrees around Z, matching the task configuration. Materials and robot geometry come from the USD assets, not an image generator. Studio lighting and a wider camera are used for the preview.
+
+The pose source is the owner's `stack_isaaclab_reference.npz` deployment reference, frames 611 and 630 (episode 1, steps 10 and 29). The selected state arrays are included in `files/CADRE/isaac/states.npz`. They show grasp/lift and placement/release within one recovered-policy rollout, rather than a failed-checkpoint versus repaired-checkpoint comparison; the image labels describe these physical events. Restored gripper positions differ from the recorded values by 0.167 mm and 0.041 mm. `render.json` records the source hash, exact joint and object states, camera, original asset paths, and output hashes.
+
+Use Isaac Sim's `python.sh` to run `scripts/render_cadre_isaac.py`; it requires local copies of the [official Panda assets](https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/FrankaEmika/panda_instanceable.usd) and their relative dependencies, plus SeattleLabTable and block assets under the Isaac `Props` directory. The owner's installed materials/props archive supplies the latter. The robot, table and block models are not vendored in this homepage repository.
+
+```bash
+/path/to/isaac-sim/python.sh scripts/render_cadre_isaac.py \
+  --robot-usd /path/to/FrankaEmika/panda_instanceable.usd \
+  --props-root /path/to/Isaac/Props \
+  --reference files/CADRE/isaac/states.npz \
+  --output /path/to/render-output
+python3 scripts/compose_cadre_preview.py \
+  --lift /path/to/render-output/frame_0611.png \
+  --placed /path/to/render-output/frame_0630.png \
+  --output files/CADRE/CADRE_isaac_preview.png
+```
+
+The composition script only scales and arranges the two complete RGB renders and adds text, an arrow and milestone markers. It does not repaint robot or object pixels. Keep the Replicator timeline resume and gripper-position check in the renderer: changing an articulation while the timeline is paused can otherwise leave stale visual link transforms.
 
 ## Build checks
 
