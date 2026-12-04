@@ -1,0 +1,10 @@
+Tool: built-in image_gen
+Date: 2026-12-05
+Transparent background: false
+Edit target: files/CADRE/CADRE_franka_v2.png
+Primary Panda appearance reference: https://grasplab2022.github.io/images/panda_1.jpg
+Secondary Panda appearance reference: https://www.pomorobotics.com/wp-content/uploads/2021/10/Franka-Emika-Panda-square.png
+
+Final prompt:
+undefined
+

@@ -20,8 +20,21 @@
   ],
   "media": {
     "type": "image",
-    "src": "files/CADRE/CADRE_thumbnail.jpg"
+    "src": "files/CADRE/CADRE_franka_v3.png"
   },
-  "links": [],
+  "links": [
+    {
+      "label": "Project Page",
+      "url": "https://huiyang0613.github.io/CADRE-page/"
+    },
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2612.05022"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/huiyang0613/CADRE"
+    }
+  ],
   "summary": "CADRE is an agentic framework for diagnosing and recovering from curriculum stalls in robot reinforcement learning. It uses fixed physical milestones to identify blocked transitions and guide targeted reward repair, verifying recovery without changing the behavioral goals. By reusing acquired skills, CADRE improves manipulation task completion while reducing training interactions."
 }
